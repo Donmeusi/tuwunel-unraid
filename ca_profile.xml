@@ -1,0 +1,14 @@
+<CommunityApplications>
+  <!-- Required profile -->
+  <Profile>
+    Community Unraid template for [Tuwunel](https://github.com/matrix-construct/tuwunel), the high-performance Matrix homeserver written in Rust and official successor to conduwuit.
+
+    This repository currently provides the **Tuwunel** Docker app template. Report issues and request changes at [github.com/donmeusi/tuwunel-unraid](https://github.com/donmeusi/tuwunel-unraid/issues). For questions about Tuwunel itself, use the [upstream project](https://github.com/matrix-construct/tuwunel) or the support room `#tuwunel:tuwunel.love`.
+  </Profile>
+  <!-- Optional icon -->
+  <Icon>https://raw.githubusercontent.com/donmeusi/tuwunel-unraid/main/icon.svg</Icon>
+  <!-- Optional web page -->
+  <WebPage>https://github.com/donmeusi/tuwunel-unraid</WebPage>
+  <!-- Optional support link -->
+  <Forum>https://github.com/donmeusi/tuwunel-unraid/issues</Forum>
+</CommunityApplications>

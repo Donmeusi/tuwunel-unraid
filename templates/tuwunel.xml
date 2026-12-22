@@ -1,0 +1,36 @@
+<?xml version="1.0"?>
+<Container version="2">
+  <Name>Tuwunel</Name>
+  <Repository>ghcr.io/matrix-construct/tuwunel:v2.1.1</Repository>
+  <Registry>https://github.com/matrix-construct/tuwunel/pkgs/container/tuwunel</Registry>
+  <Network>bridge</Network>
+  <MyIP/>
+  <Shell>sh</Shell>
+  <Privileged>false</Privileged>
+  <Support>https://github.com/donmeusi/tuwunel-unraid/issues</Support>
+  <Project>https://github.com/matrix-construct/tuwunel</Project>
+  <Overview>Tuwunel is a high-performance Matrix homeserver written in Rust and the official successor to conduwuit. A lightweight, low-memory alternative to Synapse for clients, bridges and bots, using RocksDB for storage.</Overview>
+  <Category>Network:Web Productivity: Tools:Utilities</Category>
+  <WebUI>http://[IP]:[PORT:8008]/</WebUI>
+  <TemplateURL>https://raw.githubusercontent.com/donmeusi/tuwunel-unraid/main/templates/tuwunel.xml</TemplateURL>
+  <ReadMe>https://raw.githubusercontent.com/donmeusi/tuwunel-unraid/main/README.md</ReadMe>
+  <Icon>https://raw.githubusercontent.com/donmeusi/tuwunel-unraid/main/icon.svg</Icon>
+  <ExtraSearchTerms>matrix homeserver synapse conduwuit conduit chat federation</ExtraSearchTerms>
+  <Requires>A domain name pointing to this server for server_name, and a reverse proxy or port forward for HTTPS (e.g. Traefik, Caddy, Nginx, Pangolin).</Requires>
+  <Changes>Initial release with Tuwunel v2.1.1</Changes>
+  <Date>2026-12-22</Date>
+  <MinVer>6.12</MinVer>
+  <License>Apache-2.0</License>
+  <ExtraParams>--stop-timeout=1800</ExtraParams>
+
+  <Config Name="WebUI / Matrix Port" Target="8008" Default="8008" Mode="tcp" Description="HTTP port the homeserver listens on inside the container. Point your reverse proxy at http://[SERVER-IP]:[HOST-PORT]." Type="Port" Display="always" Required="true" Mask="false"/>
+  <Config Name="Appdata" Target="/var/lib/tuwunel" Default="/mnt/user/appdata/tuwunel" Mode="rw" Description="Persistent data directory (RocksDB database, media, keys)." Type="Path" Display="always" Required="true" Mask="false"/>
+  <Config Name="Server Name" Target="TUWUNEL_SERVER_NAME" Default="example.com" Mode="" Description="Matrix server_name: the domain part of your user IDs (@user:server_name) and the name other servers use. Cannot be changed after first start." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Allow Registration" Target="TUWUNEL_ALLOW_REGISTRATION" Default="false|true" Mode="{3}" Description="Allow new users to register. Keep false unless you want sign-ups; combine with a registration token for controlled access. The first account to register becomes the server admin." Type="Variable" Display="always" Required="true" Mask="false"/>
+  <Config Name="Registration Token" Target="TUWUNEL_REGISTRATION_TOKEN" Default="" Mode="" Description="Shared token required to register a new account when registration is allowed. Leave empty to disable token requirement." Type="Variable" Display="advanced" Required="false" Mask="true"/>
+  <Config Name="Allow Federation" Target="TUWUNEL_ALLOW_FEDERATION" Default="true|false" Mode="{3}" Description="Allow federation with other Matrix servers. Disable if you only want a private, local homeserver." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Trusted Servers" Target="TUWUNEL_TRUSTED_SERVERS" Default="[&quot;matrix.org&quot;]" Mode="" Description="JSON array of servers trusted for key lookups and room directory queries." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Max Request Size" Target="TUWUNEL_MAX_REQUEST_SIZE" Default="20000000" Mode="" Description="Maximum request and upload size in bytes (default 20000000 = 20 MB). Raise it for larger media uploads." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+  <Config Name="Listen Address" Target="TUWUNEL_ADDRESS" Default="0.0.0.0" Mode="" Description="Address to bind inside the container. Keep 0.0.0.0 so Docker port mapping works." Type="Variable" Display="advanced" Required="true" Mask="false"/>
+  <Config Name="Log Level" Target="TUWUNEL_LOG" Default="warn,state_res=warn" Mode="" Description="Log filter string (e.g. info, warn, or warn,state_res=warn)." Type="Variable" Display="advanced" Required="false" Mask="false"/>
+</Container>
